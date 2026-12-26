@@ -72,4 +72,5 @@ const PRODUTOS = [
   {"id": "chalk-azul", "nome": "Saco de magnésio Black Diamond azul", "categoria": "Acessórios", "estado": "novo", "preco": 125, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Black Diamond"}, "fotos": ["fotos/saco-azul.jpg"], "vendido": false},
   {"id": "polia-fixa", "nome": "Polia fixa de alumínio USANG 22 kN", "categoria": "Polias", "estado": "novo", "preco": 85, "quantidade": 7, "descricao": "", "detalhes": {"Marca": "USANG", "Resistência": "22 kN", "Corda": "até 13 mm"}, "fotos": ["fotos/polia-fixa.jpg"], "vendido": false},
   {"id": "phantom", "nome": "Mosquetão Mammut Phantom", "categoria": "Mosquetões", "estado": "novo", "preco": 55, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": ["fotos/phantom.jpg"], "vendido": false},
+  {"id": "livro-escale-melhor", "nome": "Livro Escale Melhor e com Mais Segurança (4ª edição)", "categoria": "Livros", "estado": "", "preco": 50, "quantidade": 1, "descricao": "", "detalhes": {"Edição": "4ª"}, "fotos": [], "vendido": false},
 ];
