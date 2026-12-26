@@ -173,6 +173,9 @@ function aoRolar() {
   const max = document.documentElement.scrollHeight - innerHeight;
   $(".progresso").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   $(".topo").classList.toggle("rolado", y > 40);
+  // a mochila sobe junto com o rodapé, para não cobrir o texto
+  const sobra = Math.max(0, innerHeight - $(".rodape").getBoundingClientRect().top);
+  $("#abrir-mochila").style.translate = `0 ${-sobra}px`;
   if (CONFIG.capa && !semMovimento && y < innerHeight) {
     $("#capa").style.transform = `translateY(${y * 0.25}px)`;
   }

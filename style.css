@@ -82,7 +82,7 @@ a { color: inherit; }
 
 .seguranca p + p { margin-top: .8rem; }
 
-.rodape { background: var(--chumbo); color: #fff; text-align: center; padding: 2.5rem 5vw 6rem; }
+.rodape { background: var(--chumbo); color: #fff; text-align: center; padding: 25px 5vw; }
 
 .mochila-botao { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 10; border: 0; border-radius: 999px; background: var(--chumbo); color: #fff; padding: .85rem 1.3rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); animation: subir .35s ease; }
 .contador { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; margin-left: .4rem; border-radius: 999px; background: var(--amarelo); color: var(--chumbo); }
