@@ -1,0 +1,174 @@
+const $ = (s) => document.querySelector(s);
+const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Mochila: guardada no navegador do visitante
+const CHAVE = "mochila-escalada";
+let salva = [];
+try { salva = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch {}
+const disponivel = (id) => PRODUTOS.some((p) => p.id === id && !p.vendido);
+const mochila = new Set(Array.isArray(salva) ? salva.filter(disponivel) : []);
+
+// Desenhos usados enquanto o item não tem foto
+const DESENHOS = {
+  "Sapatilhas": '<path d="M18 62c14-2 24-18 34-22l12 10c10 8 26 8 34 16 2 8-4 12-14 12H30c-9 0-14-6-12-16z"/><path d="M50 48l8-6m0 12 8-6"/>',
+  "Cadeirinhas": '<path d="M30 30h60v12H30z"/><ellipse cx="44" cy="68" rx="14" ry="18"/><ellipse cx="76" cy="68" rx="14" ry="18"/><path d="M60 42v18"/>',
+  "Cordas": '<ellipse cx="60" cy="50" rx="32" ry="28"/><ellipse cx="60" cy="50" rx="24" ry="20"/><ellipse cx="60" cy="50" rx="16" ry="12"/><path d="M84 68c8 8 2 16 14 16"/>',
+  "Mosquetões e costuras": '<rect x="46" y="10" width="28" height="30" rx="13"/><path d="M60 40v20"/><rect x="46" y="60" width="28" height="30" rx="13"/>',
+  "Capacetes": '<path d="M24 62c0-48 72-48 72 0z"/><path d="M20 62h80M34 62l12 20h28l12-20M48 34l-6 14m30-14 6 14"/>',
+  "Freios": '<rect x="40" y="20" width="40" height="48" rx="10"/><path d="M52 30v24M68 30v24M46 68c0 26 28 26 28 0"/>',
+  padrao: '<path d="M14 80 48 24l16 26 10-14 32 44z"/>',
+};
+
+function imagem(p, i = 0) {
+  if (p.fotos?.[i]) return `<img class="imagem" src="${esc(p.fotos[i])}" alt="${esc(p.nome)}" loading="lazy">`;
+  return `<svg class="imagem" viewBox="0 0 120 100" role="img" aria-label="Sem foto" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${DESENHOS[p.categoria] || DESENHOS.padrao}</svg>`;
+}
+const selo = (p) => `<span class="selo ${p.estado === "novo" ? "novo" : ""}">${p.vendido ? "Vendido" : esc(p.estado)}</span>`;
+const rotulo = (p) => p.vendido ? "Vendido" : mochila.has(p.id) ? "Tirar da mochila" : "Colocar na mochila";
+const botao = (p) => `<button type="button" class="botao ${mochila.has(p.id) ? "na-mochila" : ""}" data-alternar="${esc(p.id)}" ${p.vendido ? "disabled" : ""}>${rotulo(p)}</button>`;
+
+// Revelar ao rolar
+const observador = new IntersectionObserver((entradas) => {
+  entradas.filter((e) => e.isIntersecting).forEach((e, i) => {
+    e.target.style.transitionDelay = `${i * 80}ms`;
+    e.target.classList.add("visivel");
+    // o atraso não pode valer para o hover depois
+    setTimeout(() => (e.target.style.transitionDelay = ""), 600 + i * 80);
+    observador.unobserve(e.target);
+  });
+}, { threshold: 0.12 });
+const observar = (raiz) => raiz.querySelectorAll(".revelar:not(.visivel)").forEach((el) => observador.observe(el));
+
+const filtro = { estado: "todos", categoria: "todas" };
+
+function desenharFiltros() {
+  const grupos = {
+    estado: [["todos", "Todos"], ["novo", "Novos"], ["usado", "Usados"]],
+    categoria: [["todas", "Todas as categorias"], ...[...new Set(PRODUTOS.map((p) => p.categoria))].map((c) => [c, c])],
+  };
+  for (const [nome, opcoes] of Object.entries(grupos)) {
+    const el = $(`#filtro-${nome}`);
+    el.innerHTML = opcoes.map(([v, t]) => `<button type="button" class="chip" data-valor="${esc(v)}" aria-pressed="${filtro[nome] === v}">${esc(t)}</button>`).join("");
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      filtro[nome] = b.dataset.valor;
+      el.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+      desenharGrade();
+    });
+  }
+}
+
+function desenharGrade() {
+  const itens = PRODUTOS
+    .filter((p) => (filtro.estado === "todos" || p.estado === filtro.estado) && (filtro.categoria === "todas" || p.categoria === filtro.categoria))
+    .sort((a, b) => !!a.vendido - !!b.vendido);
+  $("#grade").innerHTML = itens.map((p) => `
+    <article class="cartao revelar ${mochila.has(p.id) ? "selecionado" : ""} ${p.vendido ? "vendido" : ""}" data-id="${esc(p.id)}">
+      <button type="button" class="ver" data-ver="${esc(p.id)}">
+        ${imagem(p)}
+        <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3><span class="preco">${reais(p.preco)}</span></span>
+      </button>
+      ${botao(p)}
+    </article>`).join("");
+  $("#vazio").hidden = itens.length > 0;
+  observar($("#grade"));
+}
+
+function abrirItem(id) {
+  const p = PRODUTOS.find((x) => x.id === id);
+  const fotos = p.fotos?.length > 1
+    ? `<div class="miniaturas">${p.fotos.map((_, i) => `<button type="button" data-foto="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}">${imagem(p, i)}</button>`).join("")}</div>` : "";
+  $("#item-conteudo").innerHTML = `
+    <div id="foto-grande">${imagem(p)}</div>${fotos}
+    <div class="corpo">
+      ${selo(p)}<h2 id="item-nome">${esc(p.nome)}</h2>
+      <span class="preco">${reais(p.preco)}</span>
+      <p>${esc(p.descricao || "")}</p>
+      <dl>${Object.entries(p.detalhes || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${botao(p)}
+    </div>`;
+  $("#item-conteudo").onclick = (e) => {
+    const b = e.target.closest("[data-foto]");
+    if (!b) return;
+    $("#foto-grande").innerHTML = imagem(p, +b.dataset.foto);
+    $("#item-conteudo").querySelectorAll("[data-foto]").forEach((m) => m.setAttribute("aria-pressed", m === b));
+  };
+  $("#modal-item").showModal();
+}
+
+const escolhidos = () => PRODUTOS.filter((p) => mochila.has(p.id));
+const soma = () => escolhidos().reduce((t, p) => t + p.preco, 0);
+
+function atualizarMochila() {
+  try { localStorage.setItem(CHAVE, JSON.stringify([...mochila])); } catch {}
+  $("#abrir-mochila").hidden = mochila.size === 0;
+  $("#contador").textContent = mochila.size;
+  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span><strong>${reais(p.preco)}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}">remover</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
+  $("#total").textContent = reais(soma());
+  $("#finalizar").disabled = mochila.size === 0;
+}
+
+function alternar(id) {
+  if (!disponivel(id)) return;
+  mochila.has(id) ? mochila.delete(id) : mochila.add(id);
+  atualizarMochila();
+  const p = PRODUTOS.find((x) => x.id === id);
+  // atualiza sem redesenhar a grade, para não repetir a animação
+  document.querySelectorAll(`[data-alternar="${CSS.escape(id)}"].botao`).forEach((b) => {
+    b.textContent = rotulo(p);
+    b.classList.toggle("na-mochila", mochila.has(id));
+  });
+  document.querySelector(`.cartao[data-id="${CSS.escape(id)}"]`)?.classList.toggle("selecionado", mochila.has(id));
+  const c = $("#contador");
+  c.classList.remove("pulo");
+  void c.offsetWidth;
+  c.classList.add("pulo");
+}
+
+document.addEventListener("click", (e) => {
+  const alvo = e.target.closest("[data-ver], [data-alternar], .fechar, dialog");
+  if (!alvo) return;
+  if (alvo.dataset.ver) abrirItem(alvo.dataset.ver);
+  else if (alvo.dataset.alternar) alternar(alvo.dataset.alternar);
+  else if (alvo.matches(".fechar")) alvo.closest("dialog").close();
+  else if (e.target === alvo) alvo.close(); // clique fora da janela
+});
+
+$("#abrir-mochila").addEventListener("click", () => {
+  $("#erro-whatsapp").hidden = true;
+  $("#modal-mochila").showModal();
+});
+
+$("#finalizar").addEventListener("click", () => {
+  const numero = CONFIG.whatsapp.replace(/\D/g, "");
+  if (!numero) return ($("#erro-whatsapp").hidden = false);
+  const linhas = escolhidos().map((p) => `• ${p.nome} (${p.estado}) - ${reais(p.preco)}`);
+  const texto = `Olá! Tenho interesse nestes itens:\n\n${linhas.join("\n")}\n\nTotal: ${reais(soma())}\n\nAinda estão disponíveis?`;
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+});
+
+// Efeitos de rolagem
+function aoRolar() {
+  const y = scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $(".progresso").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  $(".topo").classList.toggle("rolado", y > 40);
+  if (!semMovimento && y < innerHeight) {
+    $(".monte-fundo").style.transform = `translateY(${y * 0.18}px)`;
+    $(".hero-texto").style.translate = `0 ${y * 0.3}px`;
+  }
+}
+addEventListener("scroll", aoRolar, { passive: true });
+
+document.querySelectorAll("[data-loja]").forEach((el) => (el.textContent = CONFIG.nomeLoja));
+document.title = `${CONFIG.nomeLoja} | Equipamentos de escalada à venda`;
+$("#entrega").textContent = CONFIG.entrega;
+document.querySelector("#equipamentos .aviso-exemplo").hidden = !CONFIG.modoExemplo;
+desenharFiltros();
+desenharGrade();
+atualizarMochila();
+observar(document);
+aoRolar();

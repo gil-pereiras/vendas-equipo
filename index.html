@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipo Parado | Equipamentos de escalada à venda</title>
+  <meta name="description" content="Equipamentos de escalada novos e usados. Escolha e finalize pelo WhatsApp.">
+  <meta name="theme-color" content="#14202b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 28 13 6l6 11 3-5 8 16z' fill='%23e8622c'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progresso" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a href="#inicio" class="marca" data-loja></a>
+    <nav>
+      <a href="#equipamentos">Equipamentos</a>
+      <a href="#como-comprar">Como comprar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <svg class="monte monte-fundo" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V190l170-110 130 90 190-150 160 130 140-80 180 120 110-70 120 90v90z"/>
+      </svg>
+      <svg class="monte monte-frente" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300v-60l140-70 160 80 210-130 190 140 170-90 200 100 130-50v80z"/>
+      </svg>
+      <div class="hero-texto">
+        <h1>Equipamento parado quer voltar pra parede</h1>
+        <p>Itens de escalada novos e usados. Escolha, junte na sua mochila e finalize pelo WhatsApp.</p>
+        <a class="botao" href="#equipamentos">Ver equipamentos</a>
+      </div>
+    </section>
+
+    <section id="equipamentos" class="secao">
+      <h2 class="revelar">Equipamentos</h2>
+      <p class="aviso-exemplo" hidden>Itens e preços de exemplo. Ainda não estão à venda.</p>
+      <div class="filtros revelar">
+        <div class="grupo" id="filtro-estado" role="group" aria-label="Filtrar por estado"></div>
+        <div class="grupo" id="filtro-categoria" role="group" aria-label="Filtrar por categoria"></div>
+      </div>
+      <div id="grade" class="grade"></div>
+      <p id="vazio" hidden>Nenhum item com esse filtro.</p>
+    </section>
+
+    <section id="como-comprar" class="secao">
+      <h2 class="revelar">Como comprar</h2>
+      <ol class="passos">
+        <li class="revelar"><strong>Escolha</strong><span>Toque em um item para ver os detalhes e coloque na mochila.</span></li>
+        <li class="revelar"><strong>Envie</strong><span>A mochila monta a mensagem pronta para o WhatsApp.</span></li>
+        <li class="revelar"><strong>Combine</strong><span>Acertamos pagamento e entrega na conversa.</span></li>
+      </ol>
+      <div class="seguranca revelar">
+        <h3>Sobre equipamento usado</h3>
+        <p>Escalada depende do equipamento. Antes de comprar um item usado, pergunte sobre ano de fabricação, quedas, armazenamento e peça mais fotos. Inspecione ao receber e siga as orientações do fabricante sobre vida útil.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p data-loja></p>
+    <p id="entrega"></p>
+  </footer>
+
+  <button id="abrir-mochila" class="mochila-botao" type="button" hidden>
+    Minha mochila <span id="contador" class="contador">0</span>
+  </button>
+
+  <dialog id="modal-item" class="modal" aria-labelledby="item-nome">
+    <button class="fechar" type="button" aria-label="Fechar">×</button>
+    <div id="item-conteudo"></div>
+  </dialog>
+
+  <dialog id="modal-mochila" class="modal modal-mochila" aria-labelledby="mochila-titulo">
+    <button class="fechar" type="button" aria-label="Fechar">×</button>
+    <h2 id="mochila-titulo">Minha mochila</h2>
+    <ul id="lista-mochila"></ul>
+    <p class="total">Total: <strong id="total"></strong></p>
+    <p id="erro-whatsapp" class="aviso-exemplo" role="alert" hidden>O número de WhatsApp ainda não foi configurado.</p>
+    <button id="finalizar" class="botao botao-whats" type="button">Finalizar pelo WhatsApp</button>
+  </dialog>
+
+  <noscript><p class="secao">Ative o JavaScript para ver os equipamentos.</p></noscript>
+  <script src="produtos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
