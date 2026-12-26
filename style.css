@@ -117,7 +117,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .capa { top: 42%; height: 58%; object-position: 64% top; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
   .hero::after { display: none; }
   .topo nav { gap: .8rem; font-size: .85rem; }
-  .topo nav a:last-child { display: none; }
   .sobre { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
