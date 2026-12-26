@@ -36,7 +36,7 @@ const CONFIG = {
     categoria -> vira um botão de filtro automaticamente
     estado    -> "novo", "usado" ou "" (não mostra o selo)
     quantidade -> unidades iguais disponíveis
-    preco     -> número, em reais, por unidade (sem "R$")
+    preco     -> número, em reais, por unidade (sem "R$"); 0 = "a combinar"
     descricao -> texto livre
     detalhes  -> pares "rótulo": "valor" (tamanho, ano de fabricação, uso...)
     fotos     -> ex.: ["fotos/corda-1.jpg", "fotos/corda-2.jpg"]  (vazio = desenho)
@@ -46,6 +46,7 @@ const CONFIG = {
                      aparece riscado em cima do preço atual
 */
 const PRODUTOS = [
+  {"id": "kid-comfort-3", "nome": "Baby Carrier Deuter Kid Comfort 3", "categoria": "Mochilas", "estado": "usado", "preco": 0, "quantidade": 1, "descricao": "Baby Carrier Deuter Kid Comfort 3, perfeita para passeios com crianças, garantindo conforto, segurança e praticidade desde os primeiros anos.\n\nSegundo dono, seminova, extremamente conservada e totalmente ajustável para o adulto e para a criança. Sempre usada com cuidado e armazenada conforme recomendações do fabricante.\n\nA mochila é robusta, confortável e reconhecida mundialmente pela qualidade da marca alemã Deuter — referência em equipamentos outdoor. Acompanha cobertura para proteção solar, perfeito para dias de passeio ao ar livre.\n\nMotivo da venda: meu filho cresceu e não utilizamos mais.\nEstado geral: em perfeito estado de conservação (o elástico de um dos bolsos laterais apresenta desgaste natural pelo uso, mas não compromete a funcionalidade).\n\nCaracterísticas principais:\n✔️ Estrutura reforçada em alumínio\n✔️ Suportes acolchoados para a criança\n✔️ Ajustes ergonômicos\n✔️ Estribos reguláveis\n✔️ Cinto de segurança de 5 pontos\n✔️ Bolsos para acessórios\n✔️ Apoio firme para descanso no chão\n✔️ Toldo de proteção solar\n✔️ Compartimento para mochila de hidratação", "detalhes": {"Marca": "Deuter", "Peso": "3,5 kg", "Capacidade": "para crianças com até 18 kg", "Capacidade total": "22 kg"}, "fotos": ["fotos/kid-comfort-1.jpg", "fotos/kid-comfort-2.jpg", "fotos/kid-comfort-3.jpg", "fotos/kid-comfort-4.jpg", "fotos/kid-comfort-5.jpg", "fotos/kid-comfort-6.jpg"], "vendido": false, "destaque": true},
   {"id": "drago", "nome": "Sapatilha Scarpa Drago 43 EU", "categoria": "Sapatilhas", "estado": "novo", "preco": 850, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Scarpa", "Tamanho": "43 EU"}, "fotos": ["fotos/drago.jpg"], "vendido": false},
   {"id": "energy", "nome": "Cadeirinha Camp Energy L", "categoria": "Cadeirinhas", "estado": "novo", "preco": 300, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Camp", "Tamanho": "L"}, "fotos": ["fotos/energy.jpg"], "vendido": false},
   {"id": "vibora", "nome": "Cadeirinha Conquista Víbora M", "categoria": "Cadeirinhas", "estado": "novo", "preco": 250, "quantidade": 2, "descricao": "", "detalhes": {"Marca": "Conquista", "Tamanho": "M"}, "fotos": ["fotos/vibora.jpg"], "vendido": false},

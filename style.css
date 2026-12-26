@@ -66,11 +66,11 @@ a { color: inherit; }
 .qtd button { width: 1.9rem; height: 1.9rem; border: 1px solid #cfc8bd; border-radius: 8px; background: var(--carta); color: var(--texto); }
 .qtd button:disabled { opacity: .35; cursor: default; }
 .qtd output { min-width: 1.5rem; text-align: center; }
+.descricao { white-space: pre-line; }
 .preco-antigo { display: block; color: var(--suave); font-size: .95rem; text-decoration: line-through 2px; }
 .cartao.destaque { grid-column: 1 / -1; border: 3px solid var(--amarelo); }
 .faixa { background: var(--amarelo); color: var(--chumbo); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; text-align: center; padding: .4rem; }
-.destaque .ver { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
-.destaque .imagem { aspect-ratio: 16/9; }
+.destaque .ver { display: grid; grid-template-columns: minmax(0, 28rem) 1fr; align-items: center; }
 .destaque .info { padding: 1.5rem 2rem; }
 .destaque h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
 .destaque .preco { font-size: 2rem; }

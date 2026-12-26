@@ -36,7 +36,7 @@ const rotulo = (p) => p.vendido ? "Vendido" : mochila.has(p.id) ? "Tirar da moch
 const botao = (p) => `<button type="button" class="botao ${mochila.has(p.id) ? "na-mochila" : ""}" data-alternar="${esc(p.id)}" ${p.vendido ? "disabled" : ""}>${rotulo(p)}</button>`;
 
 // preço anterior riscado, só quando o preço baixou
-const precos = (p) => `${p.precoAnterior > p.preco ? `<s class="preco-antigo" aria-label="Preço anterior: ${reais(p.precoAnterior)}">${reais(p.precoAnterior)}</s>` : ""}<span class="preco">${reais(p.preco)}</span>`;
+const precos = (p) => `${p.precoAnterior > p.preco ? `<s class="preco-antigo" aria-label="Preço anterior: ${reais(p.precoAnterior)}">${reais(p.precoAnterior)}</s>` : ""}<span class="preco">${p.preco ? reais(p.preco) : "Preço a combinar"}</span>`;
 const emDestaque = (p) => p.destaque && !p.vendido;
 
 // Revelar ao rolar
@@ -97,7 +97,7 @@ function abrirItem(id) {
     <div class="corpo">
       ${selo(p)}<h2 id="item-nome">${esc(p.nome)}</h2>
       ${precos(p)}${unidades(p)}
-      <p>${esc(p.descricao || "")}</p>
+      <p class="descricao">${esc(p.descricao || "")}</p>
       <dl>${Object.entries(p.detalhes || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       ${botao(p)}
     </div>`;
@@ -124,7 +124,7 @@ function atualizarMochila() {
   try { localStorage.setItem(CHAVE, JSON.stringify([...mochila])); } catch {}
   $("#abrir-mochila").hidden = mochila.size === 0;
   $("#contador").textContent = [...mochila.values()].reduce((t, n) => t + n, 0);
-  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span>${quantidade(p)}<strong>${reais(p.preco * mochila.get(p.id))}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
+  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span>${quantidade(p)}<strong>${p.preco ? reais(p.preco * mochila.get(p.id)) : "a combinar"}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
   $("#total").textContent = reais(soma());
   $("#finalizar").disabled = mochila.size === 0;
 }
@@ -173,7 +173,7 @@ $("#abrir-mochila").addEventListener("click", () => {
 $("#finalizar").addEventListener("click", () => {
   const numero = CONFIG.whatsapp.replace(/\D/g, "");
   if (!numero) return ($("#erro-whatsapp").hidden = false);
-  const linhas = escolhidos().map((p) => `• ${mochila.get(p.id)}x ${p.nome}${p.estado ? ` (${p.estado})` : ""} - ${reais(p.preco * mochila.get(p.id))}`);
+  const linhas = escolhidos().map((p) => `• ${mochila.get(p.id)}x ${p.nome}${p.estado ? ` (${p.estado})` : ""} - ${p.preco ? reais(p.preco * mochila.get(p.id)) : "preço a combinar"}`);
   const texto = `Olá! Tenho interesse nestes itens:\n\n${linhas.join("\n")}\n\nTotal: ${reais(soma())}\n\nAinda estão disponíveis?`;
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 });
