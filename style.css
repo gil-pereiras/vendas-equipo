@@ -60,6 +60,19 @@ a { color: inherit; }
 .info h3 { font-size: 1.1rem; margin: .5rem 0 .2rem; }
 .preco { display: block; font-size: 1.35rem; font-weight: 800; }
 .cartao > .botao { margin: 0 1rem 1rem; padding-block: .6rem; }
+.preco-antigo { display: block; color: var(--suave); font-size: .95rem; text-decoration: line-through 2px; }
+.cartao.destaque { grid-column: 1 / -1; border: 3px solid var(--amarelo); }
+.faixa { background: var(--amarelo); color: var(--chumbo); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; text-align: center; padding: .4rem; }
+.destaque .ver { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+.destaque .imagem { aspect-ratio: 16/9; }
+.destaque .info { padding: 1.5rem 2rem; }
+.destaque h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.destaque .preco { font-size: 2rem; }
+.destaque > .botao { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .destaque .ver { grid-template-columns: 1fr; }
+  .destaque .info { padding: 1rem; }
+}
 .cartao.vendido .imagem { filter: grayscale(1); opacity: .6; }
 
 .revelar { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }

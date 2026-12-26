@@ -39,6 +39,9 @@ const CONFIG = {
     detalhes  -> pares "rótulo": "valor" (tamanho, ano de fabricação, uso...)
     fotos     -> ex.: ["fotos/corda-1.jpg", "fotos/corda-2.jpg"]  (vazio = desenho)
     vendido   -> true para mostrar como vendido
+    destaque  -> true para aparecer como banner, acima dos demais
+    precoAnterior -> preço antigo, em reais. Se for maior que "preco",
+                     aparece riscado em cima do preço atual
 */
 const PRODUTOS = [
   {

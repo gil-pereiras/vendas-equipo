@@ -14,6 +14,10 @@ Tudo fica em `produtos.js`:
 5. Sobre mim: preencha os campos em `sobre`.
 6. Vendeu? Mude `vendido` para `true`.
 
+**Destacar um produto:** acrescente `destaque: true` no item. Ele vira um banner acima dos demais.
+
+**Baixou o preço:** coloque o valor antigo em `precoAnterior` e o novo em `preco`. Ex.: `preco: 390, precoAnterior: 450`.
+
 Dica para as fotos: proporção 4:3, cerca de 1200 px de largura. O nome do arquivo diferencia maiúsculas de minúsculas.
 
 Para testar no computador, basta abrir `index.html` no navegador.

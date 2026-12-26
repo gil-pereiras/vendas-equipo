@@ -29,6 +29,10 @@ const selo = (p) => `<span class="selo ${p.estado === "novo" ? "novo" : ""}">${p
 const rotulo = (p) => p.vendido ? "Vendido" : mochila.has(p.id) ? "Tirar da mochila" : "Colocar na mochila";
 const botao = (p) => `<button type="button" class="botao ${mochila.has(p.id) ? "na-mochila" : ""}" data-alternar="${esc(p.id)}" ${p.vendido ? "disabled" : ""}>${rotulo(p)}</button>`;
 
+// preço anterior riscado, só quando o preço baixou
+const precos = (p) => `${p.precoAnterior > p.preco ? `<s class="preco-antigo" aria-label="Preço anterior: ${reais(p.precoAnterior)}">${reais(p.precoAnterior)}</s>` : ""}<span class="preco">${reais(p.preco)}</span>`;
+const emDestaque = (p) => p.destaque && !p.vendido;
+
 // Revelar ao rolar
 const observador = new IntersectionObserver((entradas) => {
   entradas.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -64,12 +68,13 @@ function desenharFiltros() {
 function desenharGrade() {
   const itens = PRODUTOS
     .filter((p) => (filtro.estado === "todos" || p.estado === filtro.estado) && (filtro.categoria === "todas" || p.categoria === filtro.categoria))
-    .sort((a, b) => !!a.vendido - !!b.vendido);
+    .sort((a, b) => !!a.vendido - !!b.vendido || !!emDestaque(b) - !!emDestaque(a));
   $("#grade").innerHTML = itens.map((p) => `
-    <article class="cartao revelar ${mochila.has(p.id) ? "selecionado" : ""} ${p.vendido ? "vendido" : ""}" data-id="${esc(p.id)}">
+    <article class="cartao revelar ${mochila.has(p.id) ? "selecionado" : ""} ${p.vendido ? "vendido" : ""} ${emDestaque(p) ? "destaque" : ""}" data-id="${esc(p.id)}">
+      ${emDestaque(p) ? '<p class="faixa">★ Destaque</p>' : ""}
       <button type="button" class="ver" data-ver="${esc(p.id)}">
         ${imagem(p)}
-        <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3><span class="preco">${reais(p.preco)}</span></span>
+        <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3>${precos(p)}</span>
       </button>
       ${botao(p)}
     </article>`).join("");
@@ -85,7 +90,7 @@ function abrirItem(id) {
     <div id="foto-grande">${imagem(p)}</div>${fotos}
     <div class="corpo">
       ${selo(p)}<h2 id="item-nome">${esc(p.nome)}</h2>
-      <span class="preco">${reais(p.preco)}</span>
+      ${precos(p)}
       <p>${esc(p.descricao || "")}</p>
       <dl>${Object.entries(p.detalhes || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       ${botao(p)}
