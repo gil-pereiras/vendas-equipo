@@ -163,6 +163,7 @@ function montarSobre() {
     : '<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="39" r="17"/><path d="M18 92c2-42 62-42 64 0z"/></svg>';
   if (s.instagram) {
     $("#sobre-instagram").href = `https://instagram.com/${encodeURIComponent(s.instagram.replace("@", ""))}`;
+    $("#sobre-instagram").textContent = `@${s.instagram.replace("@", "")}`;
     $("#sobre-instagram").hidden = false;
   }
 }

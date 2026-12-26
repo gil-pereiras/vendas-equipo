@@ -16,11 +16,11 @@ const CONFIG = {
 
   // Seção "Sobre mim". Campos vazios não aparecem no site.
   sobre: {
-    foto: "",        // ex.: "fotos/eu.jpg"
-    nome: "[Seu nome]",
-    texto: "[Conte em poucas linhas há quanto tempo você escala, onde costuma escalar e por que está vendendo.]",
-    cidade: "[Sua cidade e estado]",
-    procedencia: "[Onde os equipamentos foram comprados, como foram guardados e se há nota fiscal.]",
+    foto: "fotos/eu.jpg",
+    nome: "Gil Pereira",
+    texto: "Sou escalador montanhista desde 2008. Nasci na Pampa, fui adotado pelo Cerrado e hoje atuo como condutor ambiental local no Jalapão, com foco no turismo de base comunitária. Sou guia de turismo, educador ao ar livre pela Outward Bound Brasil, consultor júnior em turismo de natureza e acadêmico de Engenharia Ambiental na UFT, onde também faço comunicação ambiental em um podcast.\n\nSou voluntário em Unidades de Conservação desde 2015. Tenho certificação Wilderness First Responder (primeiros socorros em ambientes naturais) e sou Leave No Trace Master Educator. Minha paixão é conectar pessoas à natureza de forma ética, segura e inspiradora.",
+    cidade: "Taquaruçu, TO",
+    procedencia: "Alguns caminhos precisam de uma pausa, e os meus planos de trabalhar com turismo de aventura no estado do Tocantins precisaram ficar temporariamente em segundo plano. Por isso, decidi colocar à venda alguns equipamentos que fizeram parte desse plano. Alguns nunca foram usados (adquiridos em Genebra), outros já viveram boas histórias e seguem em boas condições de uso. Quero que estes equipamentos encontrem pessoas que façam bom uso deles, levando-os para novas montanhas, conquistas e aventuras.",
     instagram: "gil.pereiras",   // só o usuário, sem @
   },
 
