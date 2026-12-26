@@ -19,7 +19,7 @@ const CONFIG = {
   sobre: {
     foto: "fotos/eu.jpg",
     nome: "Gil Pereira",
-    texto: "Sou escalador montanhista desde 2008. Nasci na Pampa, mas fui adotado pelo Cerrado e hoje atuo como condutor ambiental local no Jalapão, com foco no turismo de base comunitária e educação ao ar livre. Hoje eu sou guia de turismo nacional e Mercosul, formado como educador ao ar livre pela Outward Bound Brasil, consultor júnior em turismo de natureza, acadêmico de Engenharia Ambiental na UFT.",
+    texto: "Sou escalador montanhista desde 2008. Nasci na Pampa, mas fui adotado pelo Cerrado e hoje atuo como condutor ambiental local no Jalapão, com foco no turismo de base comunitária e educação experiencial ao ar livre. Hoje eu sou guia de turismo e educador ao ar livre autônomo, consultor júnior em turismo de natureza, acadêmico de Engenharia Ambiental na UFT.",
     cidade: "Taquaruçu, TO",
     procedencia: "Alguns caminhos precisam de uma pausa, e os meus planos de trabalhar com turismo de aventura no estado do Tocantins precisaram ficar temporariamente em segundo plano. Por isso, decidi colocar à venda alguns equipamentos que fizeram parte desse plano. Alguns nunca foram usados (adquiridos em Genebra), outros já viveram boas histórias e seguem em boas condições de uso. Quero que estes equipamentos encontrem pessoas que façam bom uso deles, levando-os para novas montanhas, conquistas e aventuras.",
     instagram: "gil.pereiras",   // só o usuário, sem @
