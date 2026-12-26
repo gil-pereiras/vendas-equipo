@@ -6,7 +6,7 @@ const CONFIG = {
   nomeLoja: "Balaio",
 
   // Seu WhatsApp com código do país e DDD, só números. Ex.: "5563999998888"
-  whatsapp: "",
+  whatsapp: "5563991337665",
 
   // Onde você está / como entrega (aparece no rodapé)
   entrega: "Retirada em mãos ou envio a combinar.",
