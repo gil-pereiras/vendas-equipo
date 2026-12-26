@@ -8,16 +8,21 @@ const CHAVE = "mochila-escalada";
 let salva = [];
 try { salva = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch {}
 const disponivel = (id) => PRODUTOS.some((p) => p.id === id && !p.vendido);
-const mochila = new Set(Array.isArray(salva) ? salva.filter(disponivel) : []);
+const estoque = (id) => PRODUTOS.find((p) => p.id === id)?.quantidade || 1;
+// id -> quantidade escolhida
+const mochila = new Map((Array.isArray(salva) ? salva : [])
+  .filter((i) => Array.isArray(i) && disponivel(i[0]) && i[1] >= 1)
+  .map(([id, n]) => [id, Math.min(Math.floor(n), estoque(id))]));
 
 // Desenhos usados enquanto o item não tem foto
 const DESENHOS = {
   "Sapatilhas": '<path d="M18 62c14-2 24-18 34-22l12 10c10 8 26 8 34 16 2 8-4 12-14 12H30c-9 0-14-6-12-16z"/><path d="M50 48l8-6m0 12 8-6"/>',
   "Cadeirinhas": '<path d="M30 30h60v12H30z"/><ellipse cx="44" cy="68" rx="14" ry="18"/><ellipse cx="76" cy="68" rx="14" ry="18"/><path d="M60 42v18"/>',
-  "Cordas": '<ellipse cx="60" cy="50" rx="32" ry="28"/><ellipse cx="60" cy="50" rx="24" ry="20"/><ellipse cx="60" cy="50" rx="16" ry="12"/><path d="M84 68c8 8 2 16 14 16"/>',
-  "Mosquetões e costuras": '<rect x="46" y="10" width="28" height="30" rx="13"/><path d="M60 40v20"/><rect x="46" y="60" width="28" height="30" rx="13"/>',
+  "Acessórios": '<ellipse cx="60" cy="50" rx="32" ry="28"/><ellipse cx="60" cy="50" rx="24" ry="20"/><ellipse cx="60" cy="50" rx="16" ry="12"/><path d="M84 68c8 8 2 16 14 16"/>',
+  "Mosquetões": '<rect x="46" y="10" width="28" height="30" rx="13"/><path d="M60 40v20"/><rect x="46" y="60" width="28" height="30" rx="13"/>',
+  "Polias": '<circle cx="60" cy="52" r="24"/><circle cx="60" cy="52" r="5"/><path d="M60 28V10M36 52v36m48-36v36"/>',
   "Capacetes": '<path d="M24 62c0-48 72-48 72 0z"/><path d="M20 62h80M34 62l12 20h28l12-20M48 34l-6 14m30-14 6 14"/>',
-  "Freios": '<rect x="40" y="20" width="40" height="48" rx="10"/><path d="M52 30v24M68 30v24M46 68c0 26 28 26 28 0"/>',
+  "Freios e descensores": '<rect x="40" y="20" width="40" height="48" rx="10"/><path d="M52 30v24M68 30v24M46 68c0 26 28 26 28 0"/>',
   padrao: '<path d="M14 80 48 24l16 26 10-14 32 44z"/>',
 };
 
@@ -25,7 +30,8 @@ function imagem(p, i = 0) {
   if (p.fotos?.[i]) return `<img class="imagem" src="${esc(p.fotos[i])}" alt="${esc(p.nome)}" loading="lazy">`;
   return `<svg class="imagem" viewBox="0 0 120 100" role="img" aria-label="Sem foto" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${DESENHOS[p.categoria] || DESENHOS.padrao}</svg>`;
 }
-const selo = (p) => `<span class="selo ${p.estado === "novo" ? "novo" : ""}">${p.vendido ? "Vendido" : esc(p.estado)}</span>`;
+const selo = (p) => p.vendido || p.estado ? `<span class="selo ${p.estado === "novo" ? "novo" : ""}">${p.vendido ? "Vendido" : esc(p.estado)}</span>` : "";
+const unidades = (p) => p.quantidade > 1 && !p.vendido ? `<span class="unidades">cada · ${p.quantidade} disponíveis</span>` : "";
 const rotulo = (p) => p.vendido ? "Vendido" : mochila.has(p.id) ? "Tirar da mochila" : "Colocar na mochila";
 const botao = (p) => `<button type="button" class="botao ${mochila.has(p.id) ? "na-mochila" : ""}" data-alternar="${esc(p.id)}" ${p.vendido ? "disabled" : ""}>${rotulo(p)}</button>`;
 
@@ -74,7 +80,7 @@ function desenharGrade() {
       ${emDestaque(p) ? '<p class="faixa">★ Destaque</p>' : ""}
       <button type="button" class="ver" data-ver="${esc(p.id)}">
         ${imagem(p)}
-        <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3>${precos(p)}</span>
+        <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3>${precos(p)}${unidades(p)}</span>
       </button>
       ${botao(p)}
     </article>`).join("");
@@ -90,7 +96,7 @@ function abrirItem(id) {
     <div id="foto-grande">${imagem(p)}</div>${fotos}
     <div class="corpo">
       ${selo(p)}<h2 id="item-nome">${esc(p.nome)}</h2>
-      ${precos(p)}
+      ${precos(p)}${unidades(p)}
       <p>${esc(p.descricao || "")}</p>
       <dl>${Object.entries(p.detalhes || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       ${botao(p)}
@@ -107,20 +113,25 @@ function abrirItem(id) {
 const LIXEIRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
 const escolhidos = () => PRODUTOS.filter((p) => mochila.has(p.id));
-const soma = () => escolhidos().reduce((t, p) => t + p.preco, 0);
+const soma = () => escolhidos().reduce((t, p) => t + p.preco * mochila.get(p.id), 0);
+const passo = (p, d, sinal, texto, limite) => `<button type="button" data-quantidade="${esc(p.id)}" data-passo="${d}" aria-label="${texto} ${esc(p.nome)}" ${limite ? "disabled" : ""}>${sinal}</button>`;
+const quantidade = (p) => {
+  const n = mochila.get(p.id);
+  return p.quantidade > 1 ? `<span class="qtd">${passo(p, -1, "−", "Menos um:", n <= 1)}<output>${n}</output>${passo(p, 1, "+", "Mais um:", n >= p.quantidade)}</span>` : "";
+};
 
 function atualizarMochila() {
   try { localStorage.setItem(CHAVE, JSON.stringify([...mochila])); } catch {}
   $("#abrir-mochila").hidden = mochila.size === 0;
-  $("#contador").textContent = mochila.size;
-  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span><strong>${reais(p.preco)}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
+  $("#contador").textContent = [...mochila.values()].reduce((t, n) => t + n, 0);
+  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span>${quantidade(p)}<strong>${reais(p.preco * mochila.get(p.id))}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
   $("#total").textContent = reais(soma());
   $("#finalizar").disabled = mochila.size === 0;
 }
 
 function alternar(id) {
   if (!disponivel(id)) return;
-  mochila.has(id) ? mochila.delete(id) : mochila.add(id);
+  mochila.has(id) ? mochila.delete(id) : mochila.set(id, 1);
   atualizarMochila();
   const p = PRODUTOS.find((x) => x.id === id);
   // atualiza sem redesenhar a grade, para não repetir a animação
@@ -135,7 +146,17 @@ function alternar(id) {
   c.classList.add("pulo");
 }
 
+function mudarQuantidade(id, d) {
+  mochila.set(id, Math.max(1, Math.min(mochila.get(id) + d, estoque(id))));
+  atualizarMochila();
+  // a lista é redesenhada: devolve o foco ao botão usado
+  const b = document.querySelector(`[data-quantidade="${CSS.escape(id)}"][data-passo="${d}"]`);
+  (b.disabled ? b.parentElement.querySelector("button:enabled") : b)?.focus();
+}
+
 document.addEventListener("click", (e) => {
+  const q = e.target.closest("[data-quantidade]");
+  if (q) return mudarQuantidade(q.dataset.quantidade, +q.dataset.passo);
   const alvo = e.target.closest("[data-ver], [data-alternar], .fechar, dialog");
   if (!alvo) return;
   if (alvo.dataset.ver) abrirItem(alvo.dataset.ver);
@@ -152,7 +173,7 @@ $("#abrir-mochila").addEventListener("click", () => {
 $("#finalizar").addEventListener("click", () => {
   const numero = CONFIG.whatsapp.replace(/\D/g, "");
   if (!numero) return ($("#erro-whatsapp").hidden = false);
-  const linhas = escolhidos().map((p) => `• ${p.nome} (${p.estado}) - ${reais(p.preco)}`);
+  const linhas = escolhidos().map((p) => `• ${mochila.get(p.id)}x ${p.nome}${p.estado ? ` (${p.estado})` : ""} - ${reais(p.preco * mochila.get(p.id))}`);
   const texto = `Olá! Tenho interesse nestes itens:\n\n${linhas.join("\n")}\n\nTotal: ${reais(soma())}\n\nAinda estão disponíveis?`;
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 });

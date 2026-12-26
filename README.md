@@ -8,7 +8,7 @@ HTML, CSS e JavaScript puros: não precisa instalar nem compilar nada.
 Tudo fica em `produtos.js`:
 
 1. Preencha `whatsapp` com código do país + DDD + número (só dígitos).
-2. Troque os itens de exemplo pelos seus e mude `modoExemplo` para `false`.
+2. Cada item tem `quantidade` (unidades iguais) e `estado` ("novo", "usado" ou "" para não mostrar o selo).
 3. Coloque as fotos na pasta `fotos/` e liste-as no item: `fotos: ["fotos/corda-1.jpg"]`.
 4. Cabeçalho: troque `capa` pelo caminho da sua foto (horizontal, cerca de 2000 px de largura).
 5. Sobre mim: preencha os campos em `sobre`.

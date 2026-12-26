@@ -25,8 +25,8 @@ const CONFIG = {
     instagram: "gil.pereiras",   // só o usuário, sem @
   },
 
-  // Mude para false quando trocar os itens de exemplo pelos seus
-  modoExemplo: true,
+  // true mostra o aviso de "itens de exemplo"
+  modoExemplo: false,
 };
 
 /*
@@ -34,8 +34,9 @@ const CONFIG = {
     id        -> identificador único, sem espaços
     nome      -> nome do equipamento
     categoria -> vira um botão de filtro automaticamente
-    estado    -> "novo" ou "usado"
-    preco     -> número, em reais (sem "R$")
+    estado    -> "novo", "usado" ou "" (não mostra o selo)
+    quantidade -> unidades iguais disponíveis
+    preco     -> número, em reais, por unidade (sem "R$")
     descricao -> texto livre
     detalhes  -> pares "rótulo": "valor" (tamanho, ano de fabricação, uso...)
     fotos     -> ex.: ["fotos/corda-1.jpg", "fotos/corda-2.jpg"]  (vazio = desenho)
@@ -45,70 +46,30 @@ const CONFIG = {
                      aparece riscado em cima do preço atual
 */
 const PRODUTOS = [
-  {
-    id: "sapatilha-1",
-    nome: "Sapatilha de escalada",
-    categoria: "Sapatilhas",
-    estado: "usado",
-    preco: 250,
-    descricao: "Exemplo: solado com boa borracha, sem furos.",
-    detalhes: { Tamanho: "39 BR", Uso: "cerca de 1 ano", "Procedência": "Exemplo: loja e ano da compra" },
-    fotos: [],
-    vendido: false,
-  },
-  {
-    id: "cadeirinha-1",
-    nome: "Cadeirinha ajustável",
-    categoria: "Cadeirinhas",
-    estado: "novo",
-    preco: 320,
-    descricao: "Exemplo: nunca usada, com etiqueta.",
-    detalhes: { Tamanho: "M", "Ano de fabricação": "2025" },
-    fotos: [],
-    vendido: false,
-  },
-  {
-    id: "corda-1",
-    nome: "Corda dinâmica 60 m",
-    categoria: "Cordas",
-    estado: "usado",
-    preco: 450,
-    descricao: "Exemplo: guardada em local seco, sem contato com químicos.",
-    detalhes: { "Diâmetro": "9,8 mm", "Ano de fabricação": "2023", Uso: "poucos finais de semana" },
-    fotos: [],
-    vendido: false,
-  },
-  {
-    id: "mosquetao-1",
-    nome: "Kit 6 costuras",
-    categoria: "Mosquetões e costuras",
-    estado: "novo",
-    preco: 540,
-    descricao: "Exemplo: kit lacrado.",
-    detalhes: { Quantidade: "6 unidades", "Ano de fabricação": "2025" },
-    fotos: [],
-    vendido: false,
-  },
-  {
-    id: "capacete-1",
-    nome: "Capacete",
-    categoria: "Capacetes",
-    estado: "novo",
-    preco: 280,
-    descricao: "Exemplo: na caixa.",
-    detalhes: { Tamanho: "54–61 cm" },
-    fotos: [],
-    vendido: false,
-  },
-  {
-    id: "freio-1",
-    nome: "Freio assegurador",
-    categoria: "Freios",
-    estado: "usado",
-    preco: 120,
-    descricao: "Exemplo: marcas leves de uso.",
-    detalhes: { "Compatível com": "cordas de 8,5 a 10,5 mm" },
-    fotos: [],
-    vendido: true,
-  },
+  {"id": "drago", "nome": "Sapatilha Scarpa Drago 43 EU", "categoria": "Sapatilhas", "estado": "usado", "preco": 850, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Scarpa", "Tamanho": "43 EU"}, "fotos": ["fotos/drago.jpg"], "vendido": false},
+  {"id": "energy", "nome": "Cadeirinha Camp Energy L", "categoria": "Cadeirinhas", "estado": "novo", "preco": 300, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Camp", "Tamanho": "L"}, "fotos": ["fotos/energy.jpg"], "vendido": false},
+  {"id": "vibora", "nome": "Cadeirinha Conquista Víbora M", "categoria": "Cadeirinhas", "estado": "", "preco": 250, "quantidade": 2, "descricao": "", "detalhes": {"Marca": "Conquista", "Tamanho": "M"}, "fotos": ["fotos/vibora.jpg"], "vendido": false},
+  {"id": "reverso", "nome": "Freio Petzl Reverso 4", "categoria": "Freios e descensores", "estado": "novo", "preco": 230, "quantidade": 4, "descricao": "", "detalhes": {"Marca": "Petzl"}, "fotos": ["fotos/reverso.jpg"], "vendido": false},
+  {"id": "freio-8", "nome": "Freio oito Camp 25 kN", "categoria": "Freios e descensores", "estado": "novo", "preco": 80, "quantidade": 3, "descricao": "", "detalhes": {"Marca": "Camp", "Resistência": "25 kN"}, "fotos": ["fotos/freio-8.jpg"], "vendido": false},
+  {"id": "ok-triact", "nome": "Mosquetão Petzl OK Triact-Lock", "categoria": "Mosquetões", "estado": "novo", "preco": 140, "quantidade": 3, "descricao": "", "detalhes": {"Marca": "Petzl", "Trava": "automática (Triact-Lock)"}, "fotos": ["fotos/ok-triact.jpg"], "vendido": false},
+  {"id": "smd", "nome": "Mosquetão Petzl Sm'D", "categoria": "Mosquetões", "estado": "novo", "preco": 130, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Petzl", "Trava": "rosca"}, "fotos": ["fotos/smd.jpg"], "vendido": false},
+  {"id": "spirit", "nome": "Mosquetão Petzl Spirit", "categoria": "Mosquetões", "estado": "novo", "preco": 120, "quantidade": 2, "descricao": "", "detalhes": {"Marca": "Petzl", "Trava": "rosca"}, "fotos": ["fotos/spirit.jpg"], "vendido": false},
+  {"id": "be-link-bi-matic", "nome": "Mosquetão Beal Be Link Bi Matic", "categoria": "Mosquetões", "estado": "novo", "preco": 120, "quantidade": 8, "descricao": "", "detalhes": {"Marca": "Beal", "Trava": "automática"}, "fotos": ["fotos/be-link-bi-matic.jpg"], "vendido": false},
+  {"id": "be-lock", "nome": "Mosquetão Beal Be Lock", "categoria": "Mosquetões", "estado": "novo", "preco": 100, "quantidade": 4, "descricao": "", "detalhes": {"Marca": "Beal", "Trava": "rosca"}, "fotos": ["fotos/be-lock.jpg"], "vendido": false},
+  {"id": "be-safe", "nome": "Mosquetão Beal Be Safe verde", "categoria": "Mosquetões", "estado": "novo", "preco": 100, "quantidade": 4, "descricao": "", "detalhes": {"Marca": "Beal", "Trava": "rosca"}, "fotos": ["fotos/be-safe.jpg"], "vendido": false},
+  {"id": "be-link", "nome": "Mosquetão Beal Be Link", "categoria": "Mosquetões", "estado": "novo", "preco": 80, "quantidade": 5, "descricao": "", "detalhes": {"Marca": "Beal", "Trava": "rosca"}, "fotos": ["fotos/be-link.jpg"], "vendido": false},
+  {"id": "be-quick", "nome": "Mosquetão Beal Be Quick D", "categoria": "Mosquetões", "estado": "novo", "preco": 80, "quantidade": 6, "descricao": "", "detalhes": {"Marca": "Beal", "Trava": "rosca"}, "fotos": ["fotos/be-quick.jpg"], "vendido": false},
+  {"id": "litewire", "nome": "Mosquetão Black Diamond Litewire", "categoria": "Mosquetões", "estado": "novo", "preco": 80, "quantidade": 2, "descricao": "", "detalhes": {"Marca": "Black Diamond"}, "fotos": ["fotos/litewire.jpg"], "vendido": false},
+  {"id": "hot-g3", "nome": "Mosquetão Salewa Hot G3", "categoria": "Mosquetões", "estado": "novo", "preco": 80, "quantidade": 2, "descricao": "", "detalhes": {"Marca": "Salewa", "Trava": "rosca"}, "fotos": ["fotos/hot-g3.jpg"], "vendido": false},
+  {"id": "oval-aco", "nome": "Mosquetão oval de aço Steelflex", "categoria": "Mosquetões", "estado": "usado", "preco": 35, "quantidade": 20, "descricao": "", "detalhes": {"Marca": "Steelflex", "Material": "aço", "Trava": "rosca"}, "fotos": ["fotos/oval-aco.jpg"], "vendido": false},
+  {"id": "fita-120", "nome": "Fita anel Beal Dyneema 10 mm x 120 cm", "categoria": "Fitas", "estado": "novo", "preco": 120, "quantidade": 5, "descricao": "", "detalhes": {"Marca": "Beal", "Largura": "10 mm", "Comprimento": "120 cm", "Fabricação na etiqueta": "02/2021"}, "fotos": ["fotos/fita-120.jpg"], "vendido": false},
+  {"id": "fita-60", "nome": "Fita anel Beal Dyneema 10 mm x 60 cm", "categoria": "Fitas", "estado": "novo", "preco": 80, "quantidade": 3, "descricao": "", "detalhes": {"Marca": "Beal", "Largura": "10 mm", "Comprimento": "60 cm", "Fabricação na etiqueta": "06/2019"}, "fotos": ["fotos/fita-60.jpg"], "vendido": false},
+  {"id": "saco-magnesio", "nome": "Saco de magnésio Conquista React", "categoria": "Acessórios", "estado": "", "preco": 30, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Conquista"}, "fotos": ["fotos/saco-magnesio.jpg"], "vendido": false},
+  {"id": "grigri2", "nome": "Freio Petzl Grigri 2", "categoria": "Freios e descensores", "estado": "", "preco": 600, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Petzl"}, "fotos": [], "vendido": false},
+  {"id": "belay-glass", "nome": "Óculos de segurança Y&Y Classic", "categoria": "Acessórios", "estado": "", "preco": 500, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Y&Y"}, "fotos": [], "vendido": false},
+  {"id": "polia-dupla", "nome": "Polia dupla oscilante Task 36 kN", "categoria": "Polias", "estado": "", "preco": 200, "quantidade": 8, "descricao": "", "detalhes": {"Marca": "Task", "Resistência": "36 kN", "Corda": "até 13 mm"}, "fotos": [], "vendido": false},
+  {"id": "chalk-azul", "nome": "Saco de magnésio Black Diamond azul", "categoria": "Acessórios", "estado": "", "preco": 125, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Black Diamond"}, "fotos": [], "vendido": false},
+  {"id": "polia-fixa", "nome": "Polia fixa de alumínio USANG 22 kN", "categoria": "Polias", "estado": "", "preco": 85, "quantidade": 7, "descricao": "", "detalhes": {"Marca": "USANG", "Resistência": "22 kN", "Corda": "até 13 mm"}, "fotos": [], "vendido": false},
+  {"id": "phantom", "nome": "Mosquetão Mammut Phantom", "categoria": "Mosquetões", "estado": "", "preco": 55, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": [], "vendido": false},
+  {"id": "malha", "nome": "Malha rápida Mammut", "categoria": "Mosquetões", "estado": "", "preco": 25, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": [], "vendido": false},
 ];
