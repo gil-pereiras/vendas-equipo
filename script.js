@@ -71,18 +71,33 @@ function desenharFiltros() {
   }
 }
 
+// banner do item em destaque: foto, começo da descrição e principais dados
+function banner(p) {
+  const foto = p.fotoDestaque ? `<img class="imagem" src="${esc(p.fotoDestaque)}" alt="${esc(p.nome)}">` : imagem(p);
+  const dados = Object.entries(p.detalhes || {}).filter(([k]) => k !== "Marca")
+    .map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join("");
+  return `<p class="faixa">★ Destaque</p>
+    <button type="button" class="ver" data-ver="${esc(p.id)}" aria-label="Ver fotos de ${esc(p.nome)}">${foto}</button>
+    <div class="info">
+      ${selo(p)}<h3>${esc(p.nome)}</h3>${precos(p)}${unidades(p)}
+      ${p.descricao ? `<p class="resumo">${esc(p.descricao.replace(/\n+/g, " "))}</p>` : ""}
+      ${dados ? `<ul class="dados">${dados}</ul>` : ""}
+      <div class="acoes">${botao(p)}<button type="button" class="botao contorno" data-ver="${esc(p.id)}">Ver descrição e fotos</button></div>
+    </div>`;
+}
+
 function desenharGrade() {
   const itens = PRODUTOS
     .filter((p) => (filtro.estado === "todos" || p.estado === filtro.estado) && (filtro.categoria === "todas" || p.categoria === filtro.categoria))
     .sort((a, b) => !!a.vendido - !!b.vendido || !!emDestaque(b) - !!emDestaque(a));
   $("#grade").innerHTML = itens.map((p) => `
     <article class="cartao revelar ${mochila.has(p.id) ? "selecionado" : ""} ${p.vendido ? "vendido" : ""} ${emDestaque(p) ? "destaque" : ""}" data-id="${esc(p.id)}">
-      ${emDestaque(p) ? '<p class="faixa">★ Destaque</p>' : ""}
+      ${emDestaque(p) ? banner(p) : `
       <button type="button" class="ver" data-ver="${esc(p.id)}">
         ${imagem(p)}
         <span class="info">${selo(p)}<h3>${esc(p.nome)}</h3>${precos(p)}${unidades(p)}</span>
       </button>
-      ${botao(p)}
+      ${botao(p)}`}
     </article>`).join("");
   $("#vazio").hidden = itens.length > 0;
   observar($("#grade"));
