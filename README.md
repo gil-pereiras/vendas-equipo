@@ -10,7 +10,9 @@ Tudo fica em `produtos.js`:
 1. Preencha `whatsapp` com código do país + DDD + número (só dígitos).
 2. Troque os itens de exemplo pelos seus e mude `modoExemplo` para `false`.
 3. Coloque as fotos na pasta `fotos/` e liste-as no item: `fotos: ["fotos/corda-1.jpg"]`.
-4. Vendeu? Mude `vendido` para `true`.
+4. Cabeçalho: troque `capa` pelo caminho da sua foto (horizontal, cerca de 2000 px de largura).
+5. Sobre mim: preencha os campos em `sobre`.
+6. Vendeu? Mude `vendido` para `true`.
 
 Dica para as fotos: proporção 4:3, cerca de 1200 px de largura. O nome do arquivo diferencia maiúsculas de minúsculas.
 

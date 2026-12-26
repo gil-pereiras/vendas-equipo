@@ -11,6 +11,19 @@ const CONFIG = {
   // Onde você está / como entrega (aparece no rodapé)
   entrega: "Retirada em mãos ou envio a combinar.",
 
+  // Imagem do cabeçalho. Para usar uma foto sua: coloque em fotos/ e troque o caminho.
+  capa: "fotos/capa.svg",
+
+  // Seção "Sobre mim". Campos vazios não aparecem no site.
+  sobre: {
+    foto: "",        // ex.: "fotos/eu.jpg"
+    nome: "[Seu nome]",
+    texto: "[Conte em poucas linhas há quanto tempo você escala, onde costuma escalar e por que está vendendo.]",
+    cidade: "[Sua cidade e estado]",
+    procedencia: "[Onde os equipamentos foram comprados, como foram guardados e se há nota fiscal.]",
+    instagram: "",   // só o usuário, sem @
+  },
+
   // Mude para false quando trocar os itens de exemplo pelos seus
   modoExemplo: true,
 };
@@ -35,7 +48,7 @@ const PRODUTOS = [
     estado: "usado",
     preco: 250,
     descricao: "Exemplo: solado com boa borracha, sem furos.",
-    detalhes: { Tamanho: "39 BR", Uso: "cerca de 1 ano" },
+    detalhes: { Tamanho: "39 BR", Uso: "cerca de 1 ano", "Procedência": "Exemplo: loja e ano da compra" },
     fotos: [],
     vendido: false,
   },

@@ -99,6 +99,8 @@ function abrirItem(id) {
   $("#modal-item").showModal();
 }
 
+const LIXEIRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+
 const escolhidos = () => PRODUTOS.filter((p) => mochila.has(p.id));
 const soma = () => escolhidos().reduce((t, p) => t + p.preco, 0);
 
@@ -106,7 +108,7 @@ function atualizarMochila() {
   try { localStorage.setItem(CHAVE, JSON.stringify([...mochila])); } catch {}
   $("#abrir-mochila").hidden = mochila.size === 0;
   $("#contador").textContent = mochila.size;
-  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span><strong>${reais(p.preco)}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}">remover</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
+  $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span><strong>${reais(p.preco)}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
   $("#total").textContent = reais(soma());
   $("#finalizar").disabled = mochila.size === 0;
 }
@@ -150,15 +152,29 @@ $("#finalizar").addEventListener("click", () => {
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 });
 
+function montarSobre() {
+  const s = CONFIG.sobre || {};
+  if (!s.nome && !s.texto) return $('a[href="#sobre"]').remove();
+  $("#sobre").hidden = false;
+  for (const campo of ["nome", "texto", "cidade", "procedencia"]) $(`#sobre-${campo}`).textContent = s[campo] || "";
+  for (const campo of ["cidade", "procedencia"]) $(`#rotulo-${campo}`).hidden = !s[campo];
+  $("#sobre-foto").innerHTML = s.foto
+    ? `<img src="${esc(s.foto)}" alt="Foto de ${esc(s.nome)}">`
+    : '<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="39" r="17"/><path d="M18 92c2-42 62-42 64 0z"/></svg>';
+  if (s.instagram) {
+    $("#sobre-instagram").href = `https://instagram.com/${encodeURIComponent(s.instagram.replace("@", ""))}`;
+    $("#sobre-instagram").hidden = false;
+  }
+}
+
 // Efeitos de rolagem
 function aoRolar() {
   const y = scrollY;
   const max = document.documentElement.scrollHeight - innerHeight;
   $(".progresso").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   $(".topo").classList.toggle("rolado", y > 40);
-  if (!semMovimento && y < innerHeight) {
-    $(".monte-fundo").style.transform = `translateY(${y * 0.18}px)`;
-    $(".hero-texto").style.translate = `0 ${y * 0.3}px`;
+  if (CONFIG.capa && !semMovimento && y < innerHeight) {
+    $("#capa").style.transform = `translateY(${y * 0.25}px)`;
   }
 }
 addEventListener("scroll", aoRolar, { passive: true });
@@ -167,6 +183,9 @@ document.querySelectorAll("[data-loja]").forEach((el) => (el.textContent = CONFI
 document.title = `${CONFIG.nomeLoja} | Equipamentos de escalada à venda`;
 $("#entrega").textContent = CONFIG.entrega;
 document.querySelector("#equipamentos .aviso-exemplo").hidden = !CONFIG.modoExemplo;
+if (CONFIG.capa) $("#capa").src = CONFIG.capa;
+else $("#capa").remove();
+montarSobre();
 desenharFiltros();
 desenharGrade();
 atualizarMochila();
