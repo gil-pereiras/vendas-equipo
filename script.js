@@ -114,6 +114,7 @@ const LIXEIRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 const escolhidos = () => PRODUTOS.filter((p) => mochila.has(p.id));
 const soma = () => escolhidos().reduce((t, p) => t + p.preco * mochila.get(p.id), 0);
+const totalTexto = () => !escolhidos().some((p) => !p.preco) ? reais(soma()) : soma() ? `${reais(soma())} + a combinar` : "a combinar";
 const passo = (p, d, sinal, texto, limite) => `<button type="button" data-quantidade="${esc(p.id)}" data-passo="${d}" aria-label="${texto} ${esc(p.nome)}" ${limite ? "disabled" : ""}>${sinal}</button>`;
 const quantidade = (p) => {
   const n = mochila.get(p.id);
@@ -125,7 +126,7 @@ function atualizarMochila() {
   $("#abrir-mochila").hidden = mochila.size === 0;
   $("#contador").textContent = [...mochila.values()].reduce((t, n) => t + n, 0);
   $("#lista-mochila").innerHTML = escolhidos().map((p) => `<li><span>${esc(p.nome)}</span>${quantidade(p)}<strong>${p.preco ? reais(p.preco * mochila.get(p.id)) : "a combinar"}</strong><button type="button" class="remover" data-alternar="${esc(p.id)}" aria-label="Remover ${esc(p.nome)}" title="Remover">${LIXEIRA}</button></li>`).join("") || "<li>Sua mochila está vazia.</li>";
-  $("#total").textContent = reais(soma());
+  $("#total").textContent = totalTexto();
   $("#finalizar").disabled = mochila.size === 0;
 }
 
@@ -174,7 +175,7 @@ $("#finalizar").addEventListener("click", () => {
   const numero = CONFIG.whatsapp.replace(/\D/g, "");
   if (!numero) return ($("#erro-whatsapp").hidden = false);
   const linhas = escolhidos().map((p) => `• ${mochila.get(p.id)}x ${p.nome}${p.estado ? ` (${p.estado})` : ""} - ${p.preco ? reais(p.preco * mochila.get(p.id)) : "preço a combinar"}`);
-  const texto = `Olá! Tenho interesse nestes itens:\n\n${linhas.join("\n")}\n\nTotal: ${reais(soma())}\n\nAinda estão disponíveis?`;
+  const texto = `Olá! Tenho interesse nestes itens:\n\n${linhas.join("\n")}\n\nTotal: ${totalTexto()}\n\nAinda estão disponíveis?`;
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 });
 
