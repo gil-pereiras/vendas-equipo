@@ -12,7 +12,8 @@ const CONFIG = {
   entrega: "Retirada em mãos ou envio a combinar.",
 
   // Imagem do cabeçalho. Para usar uma foto sua: coloque em fotos/ e troque o caminho.
-  capa: "fotos/capa.svg",
+  capa: "fotos/capa.jpg",
+  creditoCapa: "Foto: Bruno Schmidt", // aparece no canto do cabeçalho
 
   // Seção "Sobre mim". Campos vazios não aparecem no site.
   sobre: {

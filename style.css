@@ -24,11 +24,13 @@ a { color: inherit; }
 
 .hero { position: relative; min-height: 88svh; display: flex; align-items: center; overflow: hidden; color: #fff; background: var(--chumbo); }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,22,24,.8), rgba(20,22,24,.4) 55%, transparent 80%); }
-.capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; will-change: transform; }
+.capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; will-change: transform; }
 .hero-texto { position: relative; z-index: 1; padding: 6rem 6vw; max-width: 48rem; animation: subir .8s ease both; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: 1rem; }
 .hero p { font-size: 1.1rem; margin-bottom: 2rem; }
 .hero .botao { text-shadow: none; }
+
+.credito { position: absolute; right: .8rem; bottom: .5rem; z-index: 1; font-size: .72rem; color: #fff; text-shadow: 0 1px 4px #000; }
 
 .botao { display: inline-block; border: 0; border-radius: 999px; background: var(--amarelo); color: var(--chumbo); padding: .8rem 1.6rem; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
 .botao:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
@@ -136,7 +138,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 520px) {
   .hero { align-items: flex-start; min-height: 100svh; }
-  .capa { top: 42%; height: 58%; object-position: 64% top; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+  .capa { top: 42%; height: 58%; object-position: 78% center; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
   .hero::after { display: none; }
   .topo nav { gap: .8rem; font-size: .85rem; }
   .sobre { grid-template-columns: 1fr; }

@@ -194,6 +194,7 @@ $("#entrega").textContent = CONFIG.entrega;
 document.querySelector("#equipamentos .aviso-exemplo").hidden = !CONFIG.modoExemplo;
 if (CONFIG.capa) $("#capa").src = CONFIG.capa;
 else $("#capa").remove();
+$("#credito").textContent = CONFIG.capa ? CONFIG.creditoCapa || "" : "";
 montarSobre();
 desenharFiltros();
 desenharGrade();
