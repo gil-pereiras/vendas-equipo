@@ -3,7 +3,7 @@
    ========================================================================= */
 
 const CONFIG = {
-  nomeLoja: "Equipo Parado",
+  nomeLoja: "Balaio",
 
   // Seu WhatsApp com código do país e DDD, só números. Ex.: "5563999998888"
   whatsapp: "",
@@ -21,7 +21,7 @@ const CONFIG = {
     texto: "[Conte em poucas linhas há quanto tempo você escala, onde costuma escalar e por que está vendendo.]",
     cidade: "[Sua cidade e estado]",
     procedencia: "[Onde os equipamentos foram comprados, como foram guardados e se há nota fiscal.]",
-    instagram: "",   // só o usuário, sem @
+    instagram: "gil.pereiras",   // só o usuário, sem @
   },
 
   // Mude para false quando trocar os itens de exemplo pelos seus
