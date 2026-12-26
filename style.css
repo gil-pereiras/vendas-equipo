@@ -131,7 +131,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .modal-mochila { padding: 1.4rem; }
 .modal-mochila ul { list-style: none; margin: 1rem 0; }
 .modal-mochila li { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid #e6e2db; }
-.modal-mochila li span { flex: 1; }
+.modal-mochila li > span:first-child { flex: 1; }
 .remover { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border: 0; border-radius: 8px; background: none; color: var(--chumbo); transition: background .2s; }
 .remover:hover { background: var(--amarelo); }
 .remover svg { width: 1.25rem; height: 1.25rem; }
@@ -145,6 +145,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .capa { top: 42%; height: 58%; object-position: 78% center; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
   .hero::after { display: none; }
   .topo nav { gap: .8rem; font-size: .85rem; }
+  .modal-mochila li { flex-wrap: wrap; justify-content: flex-end; gap: .4rem .8rem; }
+  .modal-mochila li > span:first-child { flex-basis: 100%; }
   .sobre { grid-template-columns: 1fr; }
   .sobre-foto { margin: 0 auto; }
 }
