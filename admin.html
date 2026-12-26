@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+  <title>Administração de produtos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    body { font: 16px/1.5 system-ui, sans-serif; background: #f3f2ee; color: #26292e; padding: 1rem 1rem 7rem; }
+    main { max-width: 46rem; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin-bottom: 1rem; }
+    .caixa { background: #fff; border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+    label { display: block; font-size: .85rem; font-weight: 700; margin-top: .8rem; }
+    input, select, textarea { width: 100%; font: inherit; padding: .5rem .6rem; border: 1px solid #c9c6bb; border-radius: 8px; background: #fff; }
+    input[type=checkbox] { width: auto; margin-right: .4rem; }
+    button { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid #3a3d42; background: none; border-radius: 999px; padding: .4rem 1rem; }
+    button.principal { background: #f5c518; border-color: #f5c518; }
+    button.perigo { border-color: #b3261e; color: #b3261e; }
+    button:disabled { opacity: .5; cursor: default; }
+    .linha { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0 .8rem; }
+    .item { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid #eee; }
+    .item img, .sem-foto { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: #ddd; flex: none; }
+    .item div { flex: 1; min-width: 0; }
+    .item small { display: block; color: #666; }
+    .item span.acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; max-width: 6.5rem; }
+    @media (min-width: 560px) { .item span.acoes { max-width: none; } }
+    .item button { padding: .2rem .7rem; font-size: .9rem; }
+    .fotos { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0; }
+    .fotos figure { width: 110px; text-align: center; }
+    .fotos img { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; }
+    .fotos button { padding: 0 .6rem; font-size: .8rem; }
+    dialog { width: min(40rem, 96vw); max-height: 92vh; border: 0; border-radius: 14px; padding: 1rem; margin: auto; }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #3a3d42; color: #fff; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; }
+    .barra button { border-color: #fff; color: #fff; }
+    .barra button.principal { border-color: #f5c518; color: #26292e; }
+    #aviso { font-weight: 700; margin: .6rem 0; white-space: pre-line; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Administração de produtos</h1>
+  <p id="aviso" role="status"></p>
+
+  <form id="entrar" class="caixa">
+    <p>Para editar, cole a sua chave de acesso (token) do GitHub. Ela fica só neste navegador e é enviada apenas ao GitHub.</p>
+    <label for="chave">Chave de acesso</label>
+    <input id="chave" type="password" autocomplete="off" required>
+    <label><input id="lembrar" type="checkbox">Lembrar neste aparelho (só no seu computador ou celular)</label>
+    <p class="linha" style="margin-top:.8rem"><button class="principal">Entrar</button></p>
+    <details style="margin-top:.8rem">
+      <summary>Como criar a chave</summary>
+      <ol>
+        <li>No GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Em Repository access, escolha <strong>Only select repositories</strong> e marque <strong>vendas-equipo</strong>.</li>
+        <li>Em Permissions → Repository permissions → <strong>Contents</strong>, escolha <strong>Read and write</strong>.</li>
+        <li>Defina uma validade, gere e copie a chave.</li>
+      </ol>
+    </details>
+  </form>
+
+  <section id="painel" hidden>
+    <div class="caixa">
+      <div class="linha">
+        <button type="button" id="novo" class="principal">+ Incluir produto</button>
+        <button type="button" id="sair">Sair</button>
+      </div>
+      <label for="busca">Procurar</label>
+      <input id="busca" type="search" placeholder="Nome ou categoria">
+    </div>
+    <div id="lista" class="caixa"></div>
+  </section>
+</main>
+
+<div class="barra" id="barra" hidden>
+  <span id="pendentes"></span>
+  <button type="button" id="descartar">Descartar</button>
+  <button type="button" id="publicar" class="principal">Publicar no site</button>
+</div>
+
+<dialog id="editor">
+  <form id="ficha">
+    <h2 id="titulo"></h2>
+    <label>Nome<input name="nome" required></label>
+    <div class="campos">
+      <label>Categoria<input name="categoria" list="categorias" required></label>
+      <label>Estado<select name="estado"><option value="novo">Novo</option><option value="usado">Usado</option><option value="">Sem selo</option></select></label>
+      <label>Preço (R$, 0 = a combinar)<input name="preco" type="number" min="0" step="0.01" required></label>
+      <label>Preço anterior (riscado)<input name="precoAnterior" type="number" min="0" step="0.01"></label>
+      <label>Quantidade<input name="quantidade" type="number" min="1" step="1" required></label>
+    </div>
+    <datalist id="categorias"></datalist>
+    <label>Descrição<textarea name="descricao" rows="6"></textarea></label>
+    <label>Detalhes (um por linha, "Nome: valor")<textarea name="detalhes" rows="3"></textarea></label>
+    <label><input type="checkbox" name="destaque">Mostrar em destaque</label>
+    <label><input type="checkbox" name="vendido">Vendido</label>
+    <label>Fotos (a primeira é a principal)<input id="novas" type="file" accept="image/*" multiple></label>
+    <div id="fotos" class="fotos"></div>
+    <div class="linha" style="margin-top:1rem">
+      <button class="principal">Guardar</button>
+      <button type="button" id="cancelar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const REPO = "gil-pereiras/vendas-equipo";
+const RAMO = "main";
+const ARQUIVO = "produtos.js";
+const INICIO = "const PRODUTOS = [";
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const guardada = "chaveGitHub";
+
+let chave = "", commit = "", arvore = "", fonte = "", produtos = [];
+let mudancas = 0, novasFotos = new Map(), editando = null, fotos = [];
+
+const aviso = (t) => { $("#aviso").textContent = t; if (t) scrollTo(0, 0); };
+
+async function api(caminho, opcoes = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/${caminho}`, {
+    cache: "no-store",
+    ...opcoes,
+    headers: { Accept: opcoes.accept || "application/vnd.github+json", Authorization: `Bearer ${chave}` },
+  });
+  if (!r.ok) throw Object.assign(new Error(`O GitHub respondeu ${r.status}`), { status: r.status });
+  return opcoes.accept ? r.text() : r.json();
+}
+
+const explicar = (e) =>
+  e.status === 401 ? "Chave inválida ou vencida." :
+  e.status === 403 || e.status === 404 ? "A chave não tem acesso de leitura e escrita a este repositório." :
+  e.status === 422 ? "O site mudou desde que você abriu esta tela. Recarregue a página e refaça as alterações." :
+  `Não foi possível concluir: ${e.message}`;
+
+function ler(texto) {
+  const a = texto.indexOf(INICIO), b = texto.lastIndexOf("];");
+  if (a < 0 || b < a) throw new Error("não encontrei a lista de produtos");
+  const miolo = texto.slice(a + INICIO.length, b).replace(/^\s*\/\/.*$/gm, "").trim().replace(/,$/, "");
+  return JSON.parse(`[${miolo}]`);
+}
+
+const escrever = () =>
+  fonte.slice(0, fonte.indexOf(INICIO) + INICIO.length) + "\n" +
+  produtos.map((p) => `  ${JSON.stringify(p)},\n`).join("") +
+  fonte.slice(fonte.lastIndexOf("];"));
+
+async function carregar() {
+  aviso("Carregando…");
+  commit = (await api(`git/ref/heads/${RAMO}`)).object.sha;
+  arvore = (await api(`git/commits/${commit}`)).tree.sha;
+  fonte = await api(`contents/${ARQUIVO}?ref=${commit}`, { accept: "application/vnd.github.raw+json" });
+  produtos = ler(fonte);
+  mudancas = 0;
+  novasFotos = new Map();
+  aviso("");
+  $("#entrar").hidden = true;
+  $("#painel").hidden = false;
+  desenhar();
+}
+
+const endereco = (f) => novasFotos.get(f) || (/^https?:/.test(f) ? f : f.split("/").map(encodeURIComponent).join("/"));
+
+function desenhar() {
+  const q = $("#busca").value.trim().toLowerCase();
+  $("#lista").innerHTML = produtos.map((p, i) => ({ p, i }))
+    .filter(({ p }) => `${p.nome} ${p.categoria}`.toLowerCase().includes(q))
+    .map(({ p, i }) => `<div class="item">
+      ${p.fotos?.[0] ? `<img src="${esc(endereco(p.fotos[0]))}" alt="">` : '<span class="sem-foto"></span>'}
+      <div><strong>${esc(p.nome)}</strong><small>${esc(p.categoria)} · R$ ${Number(p.preco).toFixed(2).replace(".", ",")} · ${p.quantidade || 1} un.${p.destaque ? " · destaque" : ""}${p.vendido ? " · vendido" : ""}</small></div>
+      <span class="acoes"><button type="button" data-alterar="${i}">Alterar</button>
+      <button type="button" class="perigo" data-excluir="${i}">Excluir</button></span>
+    </div>`).join("") || "<p>Nenhum produto encontrado.</p>";
+  $("#barra").hidden = !mudancas;
+  $("#pendentes").textContent = `${mudancas} alteração(ões) ainda não publicada(s)`;
+}
+
+function desenharFotos() {
+  $("#fotos").innerHTML = fotos.map((f, i) => `<figure><img src="${esc(endereco(f))}" alt="Foto ${i + 1}">
+    ${i ? `<button type="button" data-principal="${i}">Principal</button>` : "<small>Principal</small>"}
+    <button type="button" class="perigo" data-tirar="${i}">Tirar</button></figure>`).join("");
+}
+
+function abrir(indice) {
+  editando = indice;
+  const p = indice === null ? { estado: "usado", quantidade: 1, fotos: [] } : produtos[indice];
+  const f = $("#ficha");
+  f.reset();
+  $("#titulo").textContent = indice === null ? "Incluir produto" : "Alterar produto";
+  for (const n of ["nome", "categoria", "estado", "preco", "precoAnterior", "quantidade", "descricao"]) f.elements[n].value = p[n] ?? "";
+  f.elements.detalhes.value = Object.entries(p.detalhes || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
+  f.elements.destaque.checked = !!p.destaque;
+  f.elements.vendido.checked = !!p.vendido;
+  $("#categorias").innerHTML = [...new Set(produtos.map((x) => x.categoria))].map((c) => `<option value="${esc(c)}">`).join("");
+  fotos = [...(p.fotos || [])];
+  desenharFotos();
+  $("#editor").showModal();
+}
+
+// foto quadrada, menor e sem os dados escondidos do arquivo original (local, data etc.)
+async function reduzir(arquivo) {
+  const img = await createImageBitmap(arquivo, { imageOrientation: "from-image" });
+  const lado = Math.min(1200, Math.max(img.width, img.height));
+  const tela = Object.assign(document.createElement("canvas"), { width: lado, height: lado });
+  const c = tela.getContext("2d");
+  const k = lado / Math.max(img.width, img.height);
+  c.fillStyle = "#fff";
+  c.fillRect(0, 0, lado, lado);
+  c.drawImage(img, (lado - img.width * k) / 2, (lado - img.height * k) / 2, img.width * k, img.height * k);
+  return tela.toDataURL("image/jpeg", 0.82);
+}
+
+const apelido = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item";
+
+$("#novas").addEventListener("change", async (e) => {
+  for (const arquivo of e.target.files) {
+    try {
+      const dados = await reduzir(arquivo);
+      const caminho = `fotos/${apelido($("#ficha").elements.nome.value || "item")}-${Date.now().toString(36)}-${novasFotos.size}.jpg`;
+      novasFotos.set(caminho, dados);
+      fotos.push(caminho);
+    } catch {
+      alert(`Não consegui abrir "${arquivo.name}". Use uma foto JPG ou PNG.`);
+    }
+  }
+  e.target.value = "";
+  desenharFotos();
+});
+
+$("#ficha").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const antigo = editando === null ? null : produtos[editando];
+  let id = antigo?.id;
+  if (!id) {
+    id = apelido(f.nome.value);
+    for (let n = 2; produtos.some((p) => p.id === id); n++) id = `${apelido(f.nome.value)}-${n}`;
+  }
+  const p = {
+    ...antigo,
+    id,
+    nome: f.nome.value.trim(),
+    categoria: f.categoria.value.trim(),
+    estado: f.estado.value,
+    preco: Number(f.preco.value),
+    quantidade: Number(f.quantidade.value),
+    descricao: f.descricao.value.trim(),
+    detalhes: Object.fromEntries(f.detalhes.value.split("\n").filter((l) => l.includes(":"))
+      .map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()])),
+    fotos,
+    vendido: f.vendido.checked,
+    destaque: f.destaque.checked,
+  };
+  if (Number(f.precoAnterior.value) > 0) p.precoAnterior = Number(f.precoAnterior.value); else delete p.precoAnterior;
+  if (!p.destaque) delete p.destaque;
+  // a foto especial do destaque só vale enquanto a principal for a mesma
+  if (antigo && antigo.fotos?.[0] !== fotos[0]) delete p.fotoDestaque;
+  if (antigo) produtos[editando] = p; else produtos.unshift(p);
+  mudancas++;
+  $("#editor").close();
+  desenhar();
+});
+
+document.addEventListener("click", (e) => {
+  const d = e.target.dataset;
+  if (d.alterar) abrir(Number(d.alterar));
+  if (d.excluir && confirm(`Excluir "${produtos[d.excluir].nome}"?`)) {
+    produtos.splice(Number(d.excluir), 1);
+    mudancas++;
+    desenhar();
+  }
+  if (d.principal) { fotos.unshift(...fotos.splice(Number(d.principal), 1)); desenharFotos(); }
+  if (d.tirar) { fotos.splice(Number(d.tirar), 1); desenharFotos(); }
+});
+
+$("#publicar").addEventListener("click", async (e) => {
+  if (!confirm("Publicar as alterações no site agora?")) return;
+  e.target.disabled = true;
+  aviso("Publicando…");
+  try {
+    const enviar = (caminho, metodo, corpo) => api(caminho, { method: metodo, body: JSON.stringify(corpo) });
+    const usadas = new Set(produtos.flatMap((p) => p.fotos || []));
+    const itens = [{ path: ARQUIVO, mode: "100644", type: "blob", content: escrever() }];
+    for (const [caminho, dados] of novasFotos) {
+      if (!usadas.has(caminho)) continue;
+      const blob = await enviar("git/blobs", "POST", { content: dados.split(",")[1], encoding: "base64" });
+      itens.push({ path: caminho, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const tree = await enviar("git/trees", "POST", { base_tree: arvore, tree: itens });
+    const novo = await enviar("git/commits", "POST", { message: "Atualiza produtos pela tela de administração", tree: tree.sha, parents: [commit] });
+    // sem "force": se outra mudança entrou nesse meio tempo, o GitHub recusa
+    await enviar(`git/refs/heads/${RAMO}`, "PATCH", { sha: novo.sha });
+    commit = novo.sha;
+    arvore = tree.sha;
+    fonte = escrever();
+    mudancas = 0;
+    desenhar();
+    aviso("Publicado. O site atualiza em 1 a 2 minutos.");
+  } catch (erro) {
+    aviso(explicar(erro));
+  }
+  e.target.disabled = false;
+});
+
+async function entrar(valor, lembrar) {
+  chave = valor;
+  try {
+    await carregar();
+    if (lembrar) localStorage.setItem(guardada, chave);
+  } catch (erro) {
+    chave = "";
+    aviso(explicar(erro));
+  }
+}
+
+$("#entrar").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const valor = $("#chave").value.trim();
+  $("#chave").value = "";
+  entrar(valor, $("#lembrar").checked);
+});
+$("#novo").addEventListener("click", () => abrir(null));
+$("#cancelar").addEventListener("click", () => $("#editor").close());
+$("#busca").addEventListener("input", desenhar);
+$("#descartar").addEventListener("click", () => {
+  if (confirm("Descartar as alterações não publicadas?")) carregar().catch((erro) => aviso(explicar(erro)));
+});
+$("#sair").addEventListener("click", () => {
+  if (mudancas && !confirm("Há alterações não publicadas. Sair mesmo assim?")) return;
+  localStorage.removeItem(guardada);
+  mudancas = 0;
+  location.reload();
+});
+addEventListener("beforeunload", (e) => { if (mudancas) e.preventDefault(); });
+
+const salva = localStorage.getItem(guardada);
+if (salva) entrar(salva, false);
+</script>
+</body>
+</html>

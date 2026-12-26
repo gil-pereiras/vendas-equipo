@@ -29,3 +29,7 @@ Para testar no computador, basta abrir `index.html` no navegador.
 3. Escolha `main` e a pasta `/ (root)` e salve.
 
 Em repositório privado, o GitHub Pages exige plano pago. No plano gratuito, torne o repositório público.
+
+## Editar os produtos pelo site
+
+Abra `admin.html` no endereço do site e entre com uma chave de acesso (token) do GitHub com permissão **Contents: Read and write** somente neste repositório.
