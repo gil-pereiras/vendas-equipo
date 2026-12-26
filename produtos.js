@@ -70,6 +70,6 @@ const PRODUTOS = [
   {"id": "polia-dupla", "nome": "Polia dupla oscilante Task 36 kN", "categoria": "Polias", "estado": "", "preco": 200, "quantidade": 8, "descricao": "", "detalhes": {"Marca": "Task", "Resistência": "36 kN", "Corda": "até 13 mm"}, "fotos": ["fotos/polia-dupla.jpg"], "vendido": false},
   {"id": "chalk-azul", "nome": "Saco de magnésio Black Diamond azul", "categoria": "Acessórios", "estado": "", "preco": 125, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Black Diamond"}, "fotos": ["fotos/saco-azul.jpg"], "vendido": false},
   {"id": "polia-fixa", "nome": "Polia fixa de alumínio USANG 22 kN", "categoria": "Polias", "estado": "", "preco": 85, "quantidade": 7, "descricao": "", "detalhes": {"Marca": "USANG", "Resistência": "22 kN", "Corda": "até 13 mm"}, "fotos": ["fotos/polia-fixa.jpg"], "vendido": false},
-  {"id": "phantom", "nome": "Mosquetão Mammut Phantom", "categoria": "Mosquetões", "estado": "", "preco": 55, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": [], "vendido": false},
+  {"id": "phantom", "nome": "Mosquetão Mammut Phantom", "categoria": "Mosquetões", "estado": "", "preco": 55, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": ["fotos/phantom.jpg"], "vendido": false},
   {"id": "malha", "nome": "Malha rápida Mammut", "categoria": "Mosquetões", "estado": "", "preco": 25, "quantidade": 1, "descricao": "", "detalhes": {"Marca": "Mammut"}, "fotos": [], "vendido": false},
 ];
