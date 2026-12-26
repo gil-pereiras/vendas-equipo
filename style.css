@@ -16,10 +16,9 @@ a { color: inherit; }
 
 .progresso { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--amarelo); transform-origin: left; transform: scaleX(0); z-index: 20; }
 
-.topo { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 5vw; color: #fff; transition: background .3s, padding .3s, box-shadow .3s; }
+.topo { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding: 1rem 5vw; color: #fff; transition: background .3s, padding .3s, box-shadow .3s; }
 .topo.rolado { background: rgba(43,47,51,.94); padding-block: .6rem; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
 .topo a { text-decoration: none; }
-.marca { font-weight: 800; letter-spacing: .02em; }
 .topo nav { display: flex; gap: 1.2rem; font-size: .92rem; }
 
 .hero { position: relative; min-height: 88svh; display: flex; align-items: center; overflow: hidden; color: #fff; background: var(--chumbo); }
