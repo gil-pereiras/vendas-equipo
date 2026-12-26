@@ -122,6 +122,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero::after { display: none; }
   .topo nav { gap: .8rem; font-size: .85rem; }
   .sobre { grid-template-columns: 1fr; }
+  .sobre-foto { margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
