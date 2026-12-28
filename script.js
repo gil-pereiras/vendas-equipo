@@ -226,7 +226,7 @@ function aoRolar() {
 addEventListener("scroll", aoRolar, { passive: true });
 
 document.querySelectorAll("[data-loja]").forEach((el) => (el.textContent = CONFIG.nomeLoja));
-document.title = `${CONFIG.nomeLoja} | Equipamentos de escalada à venda`;
+document.title = `${CONFIG.nomeLoja} | Equipamentos de aventura à venda`;
 $("#entrega").textContent = CONFIG.entrega;
 document.querySelector("#equipamentos .aviso-exemplo").hidden = !CONFIG.modoExemplo;
 if (CONFIG.capa) $("#capa").src = CONFIG.capa;
